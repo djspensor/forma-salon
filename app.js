@@ -1,0 +1,374 @@
+const page = document.body.dataset.page;
+const main = document.querySelector('#main');
+const root = document.documentElement;
+const darkQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const currency = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2, minimumFractionDigits: 0 });
+const monthLabel = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dayLabel = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+const services = [
+  { id: 'cut', name: 'Женская стрижка', price: 3500, detail: 'Консультация, мытьё и укладка', time: 'от 60 мин' },
+  { id: 'color', name: 'Окрашивание в один тон', price: 6500, detail: 'Подбор оттенка, окрашивание и укладка', time: 'от 120 мин' },
+  { id: 'light', name: 'Сложное окрашивание', price: 10500, detail: 'Мягкая растяжка цвета и тонирование', time: 'от 180 мин' },
+  { id: 'style', name: 'Укладка', price: 2800, detail: 'Объём, гладкость или локоны', time: 'от 45 мин' },
+  { id: 'care', name: 'Уход за волосами', price: 3200, detail: 'Подбор ухода по состоянию и типу волос', time: 'от 45 мин' }
+];
+
+const works = [
+  { image: 'layers', title: 'Стрижка слоями', category: 'Стрижка', detail: 'Длинные слои вокруг лица и подвижные концы.' },
+  { image: 'waves', title: 'Тёплый балаяж', category: 'Окрашивание', detail: 'Мягкий переход от тёмных корней к тёплым бликам.' },
+  { image: 'curls', title: 'Живые локоны', category: 'Укладка', detail: 'Выраженная текстура и объём с сохранением формы завитка.' },
+  { image: 'hero', title: 'Свободные волны', category: 'Укладка', detail: 'Мягкие волны по длине и лёгкий объём у корней.' },
+  { image: 'texture', title: 'Объёмная текстура', category: 'Укладка', detail: 'Естественные локоны с акцентом на объём у лица.' }
+];
+
+const posts = [
+  { id: 'consultation', image: 'salon', category: 'О студии', title: 'Что происходит на первой консультации', summary: 'Обсуждаем ваш привычный уход, время на укладку и то, как будет отрастать стрижка.', body: ['Можно прийти с фотографиями или просто рассказать, что хочется изменить. Нам важно узнать, как вы обычно носите волосы и сколько времени тратите на укладку.', 'На консультации обсуждаем длину, форму и уход. Перед окрашиванием уточняем историю цвета и оцениваем, получится ли достичь нужного оттенка за один визит.'] },
+  { id: 'color-care', image: 'color', category: 'Уход', title: 'Как сохранить оттенок после окрашивания', summary: 'Что делать дома, чтобы цвет дольше оставался таким, как вы задумали.', body: ['Дайте волосам остыть после укладки и снижайте температуру фена, когда это возможно. При использовании горячих инструментов наносите термозащиту.', 'Уточните у мастера, как часто стоит обновлять оттенок. График зависит от техники, исходного цвета и того, насколько заметны отрастающие корни.'] },
+  { id: 'layers', image: 'layers', category: 'Стрижки', title: 'Кому подойдёт стрижка слоями', summary: 'Как длина слоёв меняет силуэт и влияет на повседневную укладку.', body: ['Длинные слои помогают сохранить длину и сделать движение волос заметнее. Более короткие пряди у лица могут подчеркнуть скулы и добавить объёма.', 'Расскажите мастеру, как вы сушите волосы и часто ли собираете их. Эти привычки помогают выбрать длину передних прядей и форму среза.'] }
+];
+
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+}
+
+function write(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+}
+
+function image(name, alt, priority = false) {
+  return `<img src="assets/${name}.jpg" alt="${alt}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+}
+
+function servicePrice(service) {
+  return read('forma-prices', {})[service.id] ?? service.price;
+}
+
+function button(label, href, variant = '') {
+  return `<a class="button ${variant}" href="${href}">${label}</a>`;
+}
+
+function themeButton() {
+  return '<button type="button" class="theme" id="theme" aria-label="Включить тёмную тему" title="Сменить тему"><span aria-hidden="true"></span></button>';
+}
+
+function renderLayout() {
+  const links = [
+    ['home', 'index.html', 'Главная'], ['works', 'works.html', 'Наши работы'],
+    ['journal', 'journal.html', 'Журнал'], ['visit', 'visit.html', 'Адрес и запись']
+  ];
+  document.querySelector('#header').innerHTML = page === 'admin'
+    ? `<header class="masthead"><div class="bar wrap"><a class="brand" href="index.html">FORMA<span>.</span></a><div class="admin-header">Управление студией</div><div class="header-actions">${themeButton()}${button('На сайт', 'index.html', 'outline')}</div></div></header>`
+    : `<header class="masthead"><div class="bar wrap"><a class="brand" href="index.html" aria-label="FORMA — главная">FORMA<span>.</span></a><nav aria-label="Основное меню">${links.map(([id, to, label]) => `<a href="${to}" ${id === page ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav><div class="header-actions">${themeButton()}${button('Записаться', 'visit.html#booking')}</div></div></header>`;
+  if (page !== 'admin') {
+    document.querySelector('#footer').innerHTML = `<footer class="footer"><div class="wrap footer-inner">
+      <div><a class="brand" href="index.html">FORMA<span>.</span></a><p>Студия волос · демонстрационный сайт</p></div>
+      <div class="footer-links"><a href="visit.html">Адрес и запись</a><a href="admin.html">Демо-админка</a></div>
+    </div></footer>`;
+  }
+
+  const theme = document.querySelector('#theme');
+  const update = () => {
+    const dark = root.dataset.theme === 'dark';
+    theme.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    theme.setAttribute('aria-pressed', String(dark));
+  };
+  theme.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    function applyTheme() {
+      root.dataset.theme = next;
+      try { localStorage.setItem('forma-theme', next); } catch {}
+      update();
+    }
+    if (!document.startViewTransition || darkQuery.matches) {
+      applyTheme();
+      return;
+    }
+    const box = theme.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = document.startViewTransition(applyTheme);
+    transition.ready.then(() => root.animate({
+      clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
+    }, { duration: 530, easing: 'cubic-bezier(.22,.72,.25,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  });
+  update();
+}
+
+function renderHome() {
+  main.innerHTML = `<section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Студия волос</p>
+      <h1>Волосы.<br>В вашей<br><em>форме.</em></h1>
+      <p class="intro">Женские стрижки, окрашивание и укладки, которые легко носить каждый день.</p>
+      <div class="actions">${button('Записаться', 'visit.html#booking')}${button('Наши работы', 'works.html', 'outline')}</div>
+    </div>
+    <figure class="hero-picture">${image('hero', 'Женщина с длинными волнистыми волосами', true)}</figure>
+  </section>
+  <section class="service-band">
+    <div class="wrap section service-grid"><div><p class="eyebrow">Услуги и цены</p><h2>Стрижка,<br>цвет и уход</h2><p class="intro">Точную стоимость мастер уточнит на консультации с учётом длины и выбранной техники.</p></div>
+    <div class="price-list">${services.map(service => `<a href="visit.html?service=${service.id}#booking"><span><strong>${service.name}</strong><small>${service.detail}</small></span><span class="price">от ${currency.format(servicePrice(service))}</span></a>`).join('')}</div></div>
+  </section>
+  <section class="section wrap"><div class="section-top"><h2>Из портфолио</h2>${button('Все работы', 'works.html', 'outline')}</div><div class="portfolio-preview">
+    ${works.slice(0, 3).map((work, index) => `<a href="works.html?slide=${index}"><figure>${image(work.image, work.title)}<figcaption><strong>${work.title}</strong><span>${work.category}</span></figcaption></figure></a>`).join('')}
+  </div><p class="photo-note">Для макета использованы стоковые фотографии.</p></section>`;
+}
+
+function renderWorks() {
+  const requested = Number(new URLSearchParams(location.search).get('slide'));
+  let current = Number.isInteger(requested) && requested >= 0 && requested < works.length ? requested : 0;
+  main.innerHTML = `<section class="wrap page-section">
+    <div class="page-heading"><p class="eyebrow">Портфолио</p><h1>Наши <em>работы.</em></h1><p class="intro">Идеи для следующей стрижки, окрашивания или укладки.</p></div>
+    <div class="gallery" role="region" aria-label="Слайдшоу причёсок" tabindex="0">
+      <div class="slide-image" id="slide-image"></div>
+      <div class="slide-panel"><div id="slide-text" aria-live="polite"></div>
+      <div class="gallery-controls"><button class="round" type="button" id="previous" aria-label="Предыдущее фото">‹</button><span id="counter"></span><button class="round" type="button" id="next" aria-label="Следующее фото">›</button></div></div>
+    </div><div class="thumbnails">${works.map((work, index) => `<button type="button" data-slide="${index}" aria-label="${work.title}">${image(work.image, '')}</button>`).join('')}</div>
+    <p class="photo-note">Иллюстрации для демонстрационного портфолио.</p>
+  </section>`;
+  const thumbnails = [...main.querySelectorAll('[data-slide]')];
+  function show(index) {
+    current = (index + works.length) % works.length;
+    const work = works[current];
+    document.querySelector('#slide-image').innerHTML = image(work.image, work.title, true);
+    document.querySelector('#slide-text').innerHTML = `<p class="eyebrow">${work.category}</p><h2>${work.title}</h2><p>${work.detail}</p>`;
+    document.querySelector('#counter').textContent = `${current + 1} / ${works.length}`;
+    thumbnails.forEach((thumb, position) => thumb.setAttribute('aria-pressed', String(position === current)));
+  }
+  thumbnails.forEach((thumb, index) => thumb.addEventListener('click', () => show(index)));
+  document.querySelector('#previous').addEventListener('click', () => show(current - 1));
+  document.querySelector('#next').addEventListener('click', () => show(current + 1));
+  const gallery = main.querySelector('.gallery');
+  gallery.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  let startX = null;
+  gallery.querySelector('.slide-image').addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') startX = event.clientX;
+  });
+  gallery.querySelector('.slide-image').addEventListener('pointerup', event => {
+    if (startX !== null && Math.abs(event.clientX - startX) > 40) show(current + (event.clientX < startX ? 1 : -1));
+    startX = null;
+  });
+  gallery.querySelector('.slide-image').addEventListener('pointercancel', () => { startX = null; });
+  show(current);
+}
+
+function renderJournal() {
+  const post = posts.find(item => item.id === new URLSearchParams(location.search).get('post'));
+  if (post) {
+    document.title = `${post.title} — FORMA`;
+    main.innerHTML = `<article class="wrap page-section article">
+      <a class="text-link" href="journal.html">К журналу</a><header class="page-heading"><p class="eyebrow">${post.category}</p><h1>${post.title}</h1><p class="intro">${post.summary}</p></header>
+      <figure>${image(post.image, post.title, true)}</figure><div class="article-copy">${post.body.map(text => `<p>${text}</p>`).join('')}</div>
+    </article>`;
+    return;
+  }
+  main.innerHTML = `<section class="wrap page-section"><div class="page-heading"><p class="eyebrow">Блог студии</p><h1>Журнал <em>о волосах.</em></h1><p class="intro">О том, как мы работаем, выбираем форму и ухаживаем за волосами после визита.</p></div><div class="post-grid">
+    ${posts.map(post => `<article>${image(post.image, post.title)}<p class="eyebrow">${post.category}</p><h2><a href="journal.html?post=${post.id}">${post.title}</a></h2><p>${post.summary}</p><a class="text-link" href="journal.html?post=${post.id}">Читать статью</a></article>`).join('')}
+  </div></section>`;
+}
+
+function today() {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+function seedVisits() {
+  const now = new Date();
+  return Array.from({ length: 3 }, (_, offset) => {
+    const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+    const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    return [
+      ['Анна К.', 'cut', 3500, 3900, '03'],
+      ['Мария Л.', 'color', 6500, 7200, '05'],
+      ['Вера П.', 'style', 2800, 2800, '07'],
+      ['София М.', 'light', 10500, offset ? 11000 : null, '08']
+    ].map(([name, service, plan, actual, day], index) => ({
+      id: `demo-${offset}-${index}`, name, phone: `+7 (000) 000-00-0${index + 1}`,
+      date: `${month}-${offset ? day : String(Math.min(Number(day), now.getDate())).padStart(2, '0')}`, service, plan, actual, source: 'Пример'
+    }));
+  }).flat();
+}
+
+function getVisits() {
+  return read('forma-visits', seedVisits());
+}
+
+function serviceOptions(selected) {
+  return services.map(service => `<option value="${service.id}" ${service.id === selected ? 'selected' : ''}>${service.name} · ${currency.format(servicePrice(service))}</option>`).join('');
+}
+
+function renderVisit() {
+  const configuredUrl = window.SALON_CONFIG?.bookingUrl;
+  const bookingUrl = URL.canParse(configuredUrl) && new URL(configuredUrl).protocol === 'https:' ? configuredUrl : '';
+  const service = new URLSearchParams(location.search).get('service');
+  main.innerHTML = `<section class="wrap page-section">
+    <div class="page-heading"><p class="eyebrow">Визит в студию</p><h1>Адрес <em>и запись.</em></h1></div>
+    <div class="visit-grid"><div class="visit-location">${image('salon', 'Кресло и зеркало в парикмахерской', true)}<div class="visit-info"><p class="eyebrow">Адрес для макета</p><h2>18 Willow Lane</h2><p>Лондон, Великобритания</p><p>Вт–Вс, 10:00–20:00</p></div></div>
+    <div class="form-panel" id="booking"><h2>Записаться</h2>
+      ${bookingUrl ? `<p>Выберите услугу, мастера и время в виджете YCLIENTS.</p>${button('Открыть YCLIENTS', safe(bookingUrl))}` : `
+      <p>Тестовая запись попадёт в демо-админку в этом браузере. Используйте вымышленные имя и телефон.</p>
+      <form id="booking-form"><label>Услуга<select name="service">${serviceOptions(service)}</select></label>
+      <label>Дата визита<input type="date" name="date" value="${today()}" min="${today()}" required></label>
+      <label>Имя<input name="name" required maxlength="60" placeholder="Анна"></label>
+      <label>Тестовый телефон<input name="phone" type="tel" required minlength="5" maxlength="30" placeholder="+7 (000) 000-00-00"></label>
+      <button class="button" type="submit">Создать тестовую запись</button><p class="notice" role="status" id="booking-status"></p></form>`}
+    </div></div>
+  </section>`;
+  document.querySelector('#booking-form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const name = values.get('name').trim();
+    const phone = values.get('phone').trim();
+    const status = document.querySelector('#booking-status');
+    if (!name || !phone) {
+      status.textContent = 'Введите тестовые имя и телефон.';
+      return;
+    }
+    const selected = services.find(item => item.id === values.get('service'));
+    const visits = getVisits();
+    visits.push({ id: crypto.randomUUID(), name, phone, date: values.get('date'), service: selected.id, plan: servicePrice(selected), actual: null, source: 'Демо-запись' });
+    try {
+      write('forma-visits', visits);
+      form.reset();
+      status.textContent = 'Тестовая запись сохранена. Она появилась в журнале визитов.';
+    } catch {
+      status.textContent = 'Браузер не смог сохранить запись.';
+    }
+  });
+  if (location.hash === '#booking') requestAnimationFrame(() => document.querySelector('#booking').scrollIntoView());
+}
+
+function renderAdmin() {
+  const sections = { overview: 'Статистика', visits: 'Журнал визитов', prices: 'Прайс' };
+  const requested = new URLSearchParams(location.search).get('section');
+  const section = Object.hasOwn(sections, requested) ? requested : 'overview';
+  const currentMonth = today().slice(0, 7);
+  const visits = getVisits().sort((first, second) => second.date.localeCompare(first.date));
+  const months = [...new Set([currentMonth, ...visits.map(visit => visit.date.slice(0, 7))])].sort().reverse();
+  const requestedMonth = new URLSearchParams(location.search).get('month');
+  const month = months.includes(requestedMonth) ? requestedMonth : currentMonth;
+  const selected = visits.filter(visit => visit.date.startsWith(month));
+  const filters = `<form id="month-form"><input type="hidden" name="section" value="${section}"><label>Месяц<select name="month">${months.map(value => `<option value="${value}" ${value === month ? 'selected' : ''}>${monthLabel.format(new Date(`${value}-01T00:00:00Z`))}</option>`).join('')}</select></label></form>`;
+  main.innerHTML = `<section class="wrap admin-shell"><aside><p class="eyebrow">Демо-админка</p><nav aria-label="Разделы админки">${Object.entries(sections).map(([id, name]) => `<a href="admin.html?section=${id}&month=${month}" ${id === section ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav></aside>
+    <div class="admin-content"><div class="section-top"><h1>${sections[section]}</h1>${section === 'prices' ? '' : filters}</div>
+    <p class="admin-note">Тестовые данные хранятся в этом браузере. Синхронизация с YCLIENTS не подключена.</p>
+    <div id="admin-body"></div><p class="notice" role="status" id="admin-status"></p></div></section>`;
+  document.querySelector('#month-form select')?.addEventListener('change', event => event.currentTarget.form.requestSubmit());
+  const body = document.querySelector('#admin-body');
+  const status = document.querySelector('#admin-status');
+
+  if (section === 'prices') {
+    body.innerHTML = `<form id="prices" class="admin-card admin-form">
+      <p>Изменения появятся в публичном прайсе в этом браузере. Цены в уже созданных записях сохранятся.</p>
+      ${services.map(service => `<label class="price-input"><span>${service.name}</span><span><input type="number" name="${service.id}" min="0" max="1000000" step="0.01" required value="${servicePrice(service)}"> ₽</span></label>`).join('')}
+      <button class="button">Сохранить цены</button>
+    </form>`;
+    body.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      const values = new FormData(event.currentTarget);
+      const prices = Object.fromEntries(services.map(service => [service.id, Number(values.get(service.id))]));
+      try {
+        write('forma-prices', prices);
+        status.textContent = 'Прайс обновлён.';
+      } catch {
+        status.textContent = 'Браузер не смог сохранить прайс.';
+      }
+    });
+    return;
+  }
+
+  if (section === 'visits') {
+    body.innerHTML = `<div class="section-top"><h2>Записи за месяц</h2><button class="button" type="button" id="add-visit">Добавить визит</button></div>
+      ${selected.length ? `<div class="table-wrap admin-card"><table><thead><tr><th>Дата</th><th>Клиент</th><th>Услуга</th><th>План</th><th>Факт</th><th><span class="sr-only">Действия</span></th></tr></thead><tbody>
+      ${selected.map(visit => `<tr><td><time datetime="${safe(visit.date)}">${dayLabel.format(new Date(visit.date))}</time></td><td><strong>${safe(visit.name)}</strong><small>${safe(visit.phone)}</small></td><td>${services.find(service => service.id === visit.service)?.name ?? 'Услуга'}<small>${safe(visit.source)}</small></td><td>${currency.format(visit.plan)}</td><td>${visit.actual === null ? '—' : currency.format(visit.actual)}</td><td><button type="button" class="text-button" data-visit="${safe(visit.id)}">Изменить</button></td></tr>`).join('')}
+      </tbody></table></div>` : '<p>В этом месяце нет записей.</p>'}
+      <dialog id="visit-dialog"><section><div class="section-top"><h2 id="dialog-title">Визит</h2><button class="round" id="close-dialog" aria-label="Закрыть" type="button">×</button></div><form id="edit-visit" class="admin-form"></form></section></dialog>`;
+    const dialog = body.querySelector('dialog');
+    const form = dialog.querySelector('form');
+    const title = dialog.querySelector('#dialog-title');
+    dialog.setAttribute('aria-labelledby', title.id);
+    let editing;
+    function showEditor(visit) {
+      editing = visit;
+      const chosen = visit?.service ?? services[0].id;
+      title.textContent = visit ? 'Изменить визит' : 'Добавить визит';
+      form.innerHTML = `
+        <label>Имя клиента<input name="name" required maxlength="60" value="${safe(visit?.name)}"></label>
+        <label>Тестовый телефон<input name="phone" type="tel" minlength="5" maxlength="30" required value="${safe(visit?.phone)}"></label>
+        <label>Дата визита<input type="date" name="date" required value="${visit?.date ?? today()}"></label>
+        <label>Услуга<select name="service">${serviceOptions(chosen)}</select></label>
+        <div class="amounts"><label>План, ₽<input name="plan" type="number" min="0" max="1000000" step="0.01" required value="${visit?.plan ?? servicePrice(services[0])}"></label>
+        <label>Факт, ₽<input name="actual" type="number" min="0" max="1000000" step="0.01" value="${visit?.actual ?? ''}" placeholder="Ожидает оплаты"></label></div>
+        <button class="button">Сохранить визит</button><p role="status" id="edit-status"></p>`;
+      form.elements.service.addEventListener('change', () => {
+        if (editing) return;
+        form.elements.plan.value = servicePrice(services.find(service => service.id === form.elements.service.value));
+      });
+      dialog.showModal();
+    }
+    body.querySelector('#add-visit').addEventListener('click', () => showEditor());
+    body.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
+    body.querySelectorAll('[data-visit]').forEach(button => button.addEventListener('click', () => showEditor(visits.find(visit => visit.id === button.dataset.visit))));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const name = values.get('name').trim();
+      const phone = values.get('phone').trim();
+      const editStatus = document.querySelector('#edit-status');
+      if (!name || !phone) {
+        editStatus.textContent = 'Введите тестовые имя и телефон.';
+        return;
+      }
+      const record = {
+        id: editing?.id ?? crypto.randomUUID(), source: editing?.source ?? 'Вручную',
+        name, phone, date: values.get('date'), service: values.get('service'),
+        plan: Number(values.get('plan')), actual: values.get('actual') === '' ? null : Number(values.get('actual'))
+      };
+      const updated = getVisits().filter(visit => visit.id !== record.id).concat(record);
+      try {
+        write('forma-visits', updated);
+      } catch {
+        editStatus.textContent = 'Браузер не смог сохранить визит.';
+        return;
+      }
+      if (record.date.slice(0, 7) !== month) {
+        location.href = `admin.html?section=visits&month=${record.date.slice(0, 7)}`;
+        return;
+      }
+      dialog.close();
+      renderAdmin();
+      document.querySelector('#admin-status').textContent = 'Визит сохранён.';
+    });
+    return;
+  }
+
+  const planned = selected.reduce((sum, visit) => sum + visit.plan, 0);
+  const actual = selected.reduce((sum, visit) => sum + (visit.actual ?? 0), 0);
+  const received = selected.filter(visit => visit.actual !== null).length;
+  const maximum = Math.max(planned, actual, 1);
+  const difference = actual - planned;
+  body.innerHTML = `<div class="metrics">
+    <div class="admin-card metric"><span>Плановая выручка</span><strong>${currency.format(planned)}</strong><small>По всем записям за месяц</small></div>
+    <div class="admin-card metric"><span>Фактическая выручка</span><strong>${currency.format(actual)}</strong><small>По внесённым суммам</small></div>
+    <div class="admin-card metric"><span>Факт минус план</span><strong>${difference > 0 ? '+' : ''}${currency.format(difference)}</strong><small>По выбранному месяцу</small></div>
+    <div class="admin-card metric"><span>Визиты</span><strong>${selected.length}</strong><small>С внесённой суммой: ${received}</small></div>
+  </div><section class="admin-card revenue"><h2>Выручка за месяц</h2>
+  ${[['План', planned, 'planned'], ['Факт', actual, 'actual']].map(([label, value, variant]) => `<div class="bar-label"><span>${label}</span><strong>${currency.format(value)}</strong></div><div class="bar-track" aria-hidden="true"><span class="${variant}" style="width:${value / maximum * 100}%"></span></div>`).join('')}
+  <a class="text-link" href="admin.html?section=visits&month=${month}">Открыть журнал визитов</a></section>`;
+}
+
+renderLayout();
+({ home: renderHome, works: renderWorks, journal: renderJournal, visit: renderVisit, admin: renderAdmin })[page]();

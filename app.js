@@ -255,9 +255,16 @@ function renderWorks() {
     <div class="page-heading"><p class="eyebrow">Портфолио</p><h1>Наши <em>работы.</em></h1><p class="intro">Идеи для следующей стрижки, окрашивания или укладки.</p></div>
     <div class="gallery" role="region" aria-label="Слайдшоу причёсок" tabindex="0">
       <div class="slide-image" id="slide-image"></div>
-      <div class="slide-panel"><div id="slide-text" aria-live="polite"></div>
-      <div class="gallery-controls"><button class="round" type="button" id="previous" aria-label="Предыдущее фото">‹</button><span id="counter"></span><button class="round" type="button" id="next" aria-label="Следующее фото">›</button></div></div>
-    </div><div class="thumbnails">${works.map((work, index) => `<button type="button" data-slide="${index}" aria-label="${work.title}">${studioImage(work, { alt: '' })}</button>`).join('')}</div>
+      <div class="gallery-navigation" role="group" aria-label="Управление слайдшоу">
+        <div class="gallery-controls">
+          <button class="round" type="button" id="previous" aria-label="Предыдущее фото">‹</button>
+          <span id="counter"></span>
+          <button class="round" type="button" id="next" aria-label="Следующее фото">›</button>
+        </div>
+        <div class="thumbnails">${works.map((work, index) => `<button type="button" data-slide="${index}" aria-label="${work.title}">${studioImage(work, { alt: '' })}</button>`).join('')}</div>
+      </div>
+      <div class="slide-panel"><div id="slide-text" aria-live="polite"></div></div>
+    </div>
   </section>`;
   const thumbnails = [...main.querySelectorAll('[data-slide]')];
   function show(index) {

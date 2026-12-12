@@ -65,11 +65,11 @@ function renderLayout() {
     ['journal', 'journal.html', 'Журнал'], ['visit', 'visit.html', 'Адрес и запись']
   ];
   document.querySelector('#header').innerHTML = page === 'admin'
-    ? `<header class="masthead"><div class="bar wrap"><a class="brand" href="index.html">Hair Forma<span aria-hidden="true">.</span></a><div class="admin-header">Управление студией</div><div class="header-actions">${themeButton()}${button('На сайт', 'index.html', 'outline')}</div></div></header>`
-    : `<header class="masthead"><div class="bar wrap"><a class="brand" href="index.html" aria-label="Hair Forma — главная">Hair Forma<span aria-hidden="true">.</span></a><nav aria-label="Основное меню">${links.map(([id, to, label]) => `<a href="${to}" ${id === page ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav><div class="header-actions">${themeButton()}${button('Записаться', 'visit.html#booking')}</div></div></header>`;
+    ? `<header class="masthead"><div class="bar wrap"><a class="brand" href="index.html">HAIR FORMA<span aria-hidden="true">.</span></a><div class="admin-header">Управление студией</div><div class="header-actions">${themeButton()}${button('На сайт', 'index.html', 'outline')}</div></div></header>`
+    : `<header class="masthead"><div class="bar wrap"><a class="brand" href="index.html" aria-label="HAIR FORMA — главная">HAIR FORMA<span aria-hidden="true">.</span></a><nav aria-label="Основное меню">${links.map(([id, to, label]) => `<a href="${to}" ${id === page ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav><div class="header-actions">${themeButton()}${button('Записаться', 'visit.html#booking')}</div></div></header>`;
   if (page !== 'admin') {
     document.querySelector('#footer').innerHTML = `<footer class="footer"><div class="wrap footer-inner">
-      <div><a class="brand" href="index.html">Hair Forma<span aria-hidden="true">.</span></a><p>Студия волос · демонстрационный сайт</p></div>
+      <div><a class="brand" href="index.html">HAIR FORMA<span aria-hidden="true">.</span></a><p>Студия волос · демонстрационный сайт</p></div>
       <div class="footer-links"><a href="visit.html">Адрес и запись</a><a href="admin.html">Демо-админка</a></div>
     </div></footer>`;
   }
@@ -167,7 +167,7 @@ function renderWorks() {
 function renderJournal() {
   const post = posts.find(item => item.id === new URLSearchParams(location.search).get('post'));
   if (post) {
-    document.title = `${post.title} — Hair Forma`;
+    document.title = `${post.title} — HAIR FORMA`;
     main.innerHTML = `<article class="wrap page-section article">
       <a class="text-link" href="journal.html">К журналу</a><header class="page-heading"><p class="eyebrow">${post.category}</p><h1>${post.title}</h1><p class="intro">${post.summary}</p></header>
       <figure>${image(post.image, post.title, true)}</figure><div class="article-copy">${post.body.map(text => `<p>${text}</p>`).join('')}</div>

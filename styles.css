@@ -117,10 +117,55 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
 .thumbnails { display: flex; gap: .55rem; margin-top: 1rem; }
 .thumbnails button { padding: 2px; border: 1px solid var(--line); background: transparent; width: min(15vw, 76px); aspect-ratio: 1/1; }
 .thumbnails button[aria-pressed="true"] { border: 2px solid var(--accent); padding: 1px; }
-.post-grid img { width: 100%; aspect-ratio: 4/3; height: auto; background: var(--picture); }
-.post-grid .eyebrow { margin-block: 1.15rem .45rem; }
-.post-grid h2 { font-size: clamp(2rem, 3.4vw, 3.2rem); }
-.post-grid p:not(.eyebrow) { color: var(--muted); }
+/* Journal */
+.journal-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1.25rem, 4.2vw, 4.25rem);
+  background: var(--surface);
+}
+.journal-feature-copy { max-width: 35rem; }
+.journal-feature-copy > p:not(.eyebrow) { max-width: 38ch; margin: 1rem 0 1.6rem; color: var(--muted); }
+.journal-film { width: min(100%, 310px); justify-self: center; }
+.journal-film video { display: block; width: 100%; height: auto; aspect-ratio: 9/16; background: #211a1c; }
+.journal-film figcaption, .journal-photo figcaption { margin: .6rem 0 0; font-size: .875rem; color: var(--muted); }
+.journal-stories, .journal-guides { margin-top: clamp(2.5rem, 6vw, 6rem); }
+.journal-stories > h2, .journal-guides > h2 { margin-bottom: 1.3rem; }
+.journal-cover { display: block; }
+.post-grid .eyebrow { margin-block: 1.1rem .45rem; }
+.post-grid h3 { margin: 0; font: 600 clamp(1.9rem, 3vw, 3.1rem)/.97 var(--serif); letter-spacing: -.045em; }
+.post-grid h3 a:hover { color: var(--accent); }
+.post-grid p:not(.eyebrow) { margin: .7rem 0 0; color: var(--muted); }
+.journal-photo-frame { position: relative; overflow: hidden; background: var(--picture); }
+.journal-photo-frame img { display: block; width: 100%; height: auto; }
+.journal-cover img { aspect-ratio: 4/4.65; object-position: center 39%; }
+.journal-grade-neutral { filter: brightness(1.045) contrast(1.026) saturate(.92); }
+.journal-grade-cool { filter: brightness(1.045) contrast(1.025) sepia(.065) saturate(.9); }
+.journal-grade-warm { filter: brightness(1.025) contrast(1.04) saturate(.87); }
+.journal-grade-berry { filter: brightness(1.04) contrast(1.03) saturate(.96); }
+.journal-watermark {
+  position: absolute;
+  inset: auto auto .75rem .75rem;
+  padding: .3rem .52rem .25rem;
+  background: #291d23b5;
+  color: #fff9f5;
+  font: 600 .84rem/1.1 var(--serif);
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+.journal-guides ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.journal-guides li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.journal-entry { max-width: 1100px; }
+.journal-entry .page-heading { margin-top: 2rem; }
+.journal-entry h1 { max-width: 15ch; font-size: clamp(3rem, 7.4vw, 7rem); }
+.journal-entry-intro { margin-bottom: 2.5rem; }
+.journal-entry-intro.with-film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 2rem; align-items: center; }
+.journal-entry-copy { max-width: 65ch; color: var(--muted); }
+.journal-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.journal-gallery.three-up { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
 .text-link, .text-button { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; font-weight: 750; }
 .text-button { background: transparent; border: 0; padding: .4rem .15rem; }
 .article { max-width: 980px; }
@@ -207,7 +252,7 @@ dialog .section-top { margin-bottom: .5rem; }
   .hero-copy { padding: 1.2rem 0 1.65rem; }
   .hero h1 { font-size: clamp(4rem, 17.5vw, 6.8rem); }
   .hero-picture { height: min(116vw, 540px); }
-  .service-grid, .portfolio-preview, .post-grid, .visit-grid, .gallery { grid-template-columns: 1fr; }
+  .service-grid, .portfolio-preview, .post-grid, .visit-grid, .gallery, .journal-feature, .journal-entry-intro.with-film, .journal-gallery, .journal-gallery.three-up { grid-template-columns: 1fr; }
   .post-grid { gap: 2rem; }
   .slide-image { height: clamp(350px, 113vw, 480px); }
   .visit-location img { height: 250px; }

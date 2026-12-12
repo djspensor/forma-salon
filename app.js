@@ -28,6 +28,70 @@ const posts = [
   { id: 'layers', image: 'layers', category: 'Стрижки', title: 'Кому подойдёт стрижка слоями', summary: 'Как длина слоёв меняет силуэт и влияет на повседневную укладку.', body: ['Длинные слои помогают сохранить длину и сделать движение волос заметнее. Более короткие пряди у лица могут подчеркнуть скулы и добавить объёма.', 'Расскажите мастеру, как вы сушите волосы и часто ли собираете их. Эти привычки помогают выбрать длину передних прядей и форму среза.'] }
 ];
 
+const studioPosts = [
+  {
+    id: 'hair-in-motion',
+    category: 'Видеодневник',
+    title: 'Волосы в движении',
+    summary: 'Пять планов из студии: свободные волны, объём короткой стрижки и ровный срез на светлых волосах.',
+    body: [
+      'В движении хорошо видно, как ведут себя концы. На длинных волосах мягкая волна собирается в пряди, а у стрижки средней длины движение заметнее на концах.',
+      'В ролике камера приближается к волосам и снова показывает силуэт целиком. На короткой стрижке видно направление прядей, на гладкой укладке — линию среза.'
+    ],
+    video: true,
+    photos: [
+      { name: 'soft-wave', alt: 'Мягкие волны на тёмных волосах средней длины со спины', caption: 'Мягкая волна на средней длине', grade: 'neutral' },
+      { name: 'layered-waves', alt: 'Слои и светлые пряди в волнистой укладке крупным планом', caption: 'Светлые пряди подчёркивают слои', grade: 'cool' },
+      { name: 'long-waves', alt: 'Длинные русые волосы с мягкими локонами со спины', caption: 'Свободные волны на длинных волосах', grade: 'warm' },
+      { name: 'golden-waves', alt: 'Золотистый блонд с объёмной укладкой на концах', caption: 'Объём и золотистый оттенок на концах', grade: 'warm' }
+    ]
+  },
+  {
+    id: 'light-length',
+    category: 'Окрашивание',
+    title: 'Светлые оттенки на гладких волосах',
+    summary: 'Три работы на прямых волосах, где хорошо видны переходы оттенков и линия среза.',
+    body: [
+      'Гладкая укладка оставляет цвет на виду. На первом снимке тонкие холодные пряди выделяются на более тёмной базе. На втором светлый оттенок выглядит ровнее, а акцент смещается к линии среза.',
+      'На длинных волосах с жемчужным оттенком особенно заметно, как свет ложится ближе к концам. Эти ракурсы удобно сравнить перед визитом, если вы выбираете, насколько выраженным сделать переход цвета.'
+    ],
+    photos: [
+      { name: 'ash-blend', alt: 'Гладкие волосы со светлыми холодными прядями и тёмной глубиной', caption: 'Тонкие светлые пряди на более тёмной базе', grade: 'cool' },
+      { name: 'blonde-cut', alt: 'Прямые светлые волосы с ровной линией до плеч', caption: 'Светлый тон и ровная линия до плеч', grade: 'warm' },
+      { name: 'pearl-length', alt: 'Длинные прямые волосы жемчужного оттенка со спины', caption: 'Жемчужный оттенок на длинных волосах', grade: 'warm' }
+    ]
+  },
+  {
+    id: 'short-silhouettes',
+    category: 'Стрижки',
+    title: 'Три силуэта короткой стрижки',
+    summary: 'Объём на макушке, короткий затылок и округлый боб. Смотрим, как разные формы выглядят со спины.',
+    body: [
+      'Со спины легче увидеть, где сосредоточен объём. На первом фото пряди приподняты на макушке. На втором короткий затылок подчёркивает силуэт и оставляет шею открытой.',
+      'У короткого боба на третьем фото объём распределён по более округлой линии. Такие снимки хорошо дополняют снимок анфас, если важно показать мастеру желаемую форму со всех сторон.'
+    ],
+    photos: [
+      { name: 'short-volume', alt: 'Короткая светлая стрижка с объёмной макушкой со спины', caption: 'Объём на макушке', grade: 'neutral' },
+      { name: 'pixie-nape', alt: 'Короткая светлая стрижка с открытым затылком', caption: 'Короткий затылок и открытая шея', grade: 'cool' },
+      { name: 'rounded-bob', alt: 'Короткий светлый боб с округлой линией со спины', caption: 'Округлый силуэт короткого боба', grade: 'warm' }
+    ]
+  },
+  {
+    id: 'berry-accents',
+    category: 'Окрашивание',
+    title: 'Ягодные акценты на тёмной базе',
+    summary: 'Одна работа с двух ракурсов, чтобы рассмотреть цвет по длине и на концах.',
+    body: [
+      'У корней сохраняется тёмная база, а по длине появляются малиновые пряди. Самые насыщенные участки видны на изгибах локонов и ближе к концам.',
+      'На снимке сбоку заметно, где начинаются яркие пряди. Со спины лучше видно, как цвет распределён по всей укладке.'
+    ],
+    photos: [
+      { name: 'berry-waves', alt: 'Тёмные волнистые волосы с малиновыми прядями на концах', caption: 'Ягодный цвет по длине и на концах', grade: 'berry' },
+      { name: 'berry-contrast', alt: 'Волнистая укладка с малиновыми прядями в ракурсе сбоку', caption: 'Граница тёмной и яркой частей сбоку', grade: 'berry' }
+    ]
+  }
+];
+
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
   catch { return fallback; }
@@ -164,8 +228,46 @@ function renderWorks() {
   show(current);
 }
 
+function journalPhoto(photo, { caption = false, priority = false } = {}) {
+  return `<figure class="journal-photo">
+    <div class="journal-photo-frame">
+      <img class="journal-grade-${photo.grade}" src="assets/journal-${photo.name}.webp" alt="${safe(photo.alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+      <span class="journal-watermark" aria-hidden="true">HAIR FORMA</span>
+    </div>
+    ${caption ? `<figcaption>${safe(photo.caption)}</figcaption>` : ''}
+  </figure>`;
+}
+
+function journalVideo() {
+  return `<figure class="journal-film">
+    <video controls playsinline preload="none" width="540" height="960" poster="assets/journal-motion-poster.webp" aria-label="Волосы в движении. Видео студии без речи">
+      <source src="assets/journal-motion.mp4" type="video/mp4">
+      <a href="assets/journal-motion.mp4">Скачать видео</a>
+    </video>
+    <figcaption>Около 23 секунд · инструментальная музыка</figcaption>
+  </figure>`;
+}
+
 function renderJournal() {
-  const post = posts.find(item => item.id === new URLSearchParams(location.search).get('post'));
+  const postId = new URLSearchParams(location.search).get('post');
+  const studioPost = studioPosts.find(item => item.id === postId);
+  if (studioPost) {
+    document.title = `${studioPost.title} — HAIR FORMA`;
+    main.innerHTML = `<article class="wrap page-section journal-entry">
+      <a class="text-link" href="journal.html">К журналу</a>
+      <header class="page-heading"><p class="eyebrow">${studioPost.category}</p><h1>${studioPost.title}</h1><p class="intro">${studioPost.summary}</p></header>
+      <div class="journal-entry-intro${studioPost.video ? ' with-film' : ''}">
+        <div class="journal-entry-copy">${studioPost.body.map(text => `<p>${text}</p>`).join('')}</div>
+        ${studioPost.video ? journalVideo() : ''}
+      </div>
+      <div class="journal-gallery${studioPost.photos.length === 3 ? ' three-up' : ''}">
+        ${studioPost.photos.map((photo, index) => journalPhoto(photo, { caption: true, priority: index === 0 && !studioPost.video })).join('')}
+      </div>
+    </article>`;
+    return;
+  }
+
+  const post = posts.find(item => item.id === postId);
   if (post) {
     document.title = `${post.title} — HAIR FORMA`;
     main.innerHTML = `<article class="wrap page-section article">
@@ -174,9 +276,33 @@ function renderJournal() {
     </article>`;
     return;
   }
-  main.innerHTML = `<section class="wrap page-section"><div class="page-heading"><p class="eyebrow">Блог студии</p><h1>Журнал <em>о волосах.</em></h1><p class="intro">О том, как мы работаем, выбираем форму и ухаживаем за волосами после визита.</p></div><div class="post-grid">
-    ${posts.map(post => `<article>${image(post.image, post.title)}<p class="eyebrow">${post.category}</p><h2><a href="journal.html?post=${post.id}">${post.title}</a></h2><p>${post.summary}</p><a class="text-link" href="journal.html?post=${post.id}">Читать статью</a></article>`).join('')}
-  </div></section>`;
+
+  const [featured, ...photoPosts] = studioPosts;
+  main.innerHTML = `<div class="wrap page-section journal-page">
+    <header class="page-heading"><p class="eyebrow">Блог студии</p><h1>Журнал <em>о волосах.</em></h1><p class="intro">Работы HAIR FORMA в деталях: форма стрижки, оттенки и укладки в движении.</p></header>
+    <section class="journal-feature" aria-labelledby="journal-feature-title">
+      <div class="journal-feature-copy">
+        <p class="eyebrow">${featured.category}</p>
+        <h2 id="journal-feature-title">${featured.title}</h2>
+        <p>${featured.summary}</p>
+        ${button('Читать и смотреть фото', `journal.html?post=${featured.id}`, 'outline')}
+      </div>
+      ${journalVideo()}
+    </section>
+    <section class="journal-stories" aria-labelledby="journal-stories-title">
+      <h2 id="journal-stories-title">Из кресла мастера</h2>
+      <div class="post-grid">${photoPosts.map(item => `<article>
+        <a class="journal-cover" href="journal.html?post=${item.id}" aria-label="${item.title}">${journalPhoto(item.photos[0])}</a>
+        <p class="eyebrow">${item.category}</p>
+        <h3><a href="journal.html?post=${item.id}">${item.title}</a></h3>
+        <p>${item.summary}</p>
+      </article>`).join('')}</div>
+    </section>
+    <section class="journal-guides" aria-labelledby="journal-guides-title">
+      <h2 id="journal-guides-title">Советы студии</h2>
+      <ul>${posts.map(item => `<li><a class="text-link" href="journal.html?post=${item.id}">${item.title}</a></li>`).join('')}</ul>
+    </section>
+  </div>`;
 }
 
 function today() {

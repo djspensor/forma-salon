@@ -198,6 +198,7 @@ dialog .section-top { margin-bottom: .5rem; }
 }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 2rem); }
+  .brand { font-size: clamp(1.55rem, 7vw, 2.2rem); }
   .bar nav a { font-size: .875rem; }
   .header-actions { gap: .55rem; }
   .bar .button { padding-inline: .9rem; min-height: 44px; }

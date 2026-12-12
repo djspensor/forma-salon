@@ -214,6 +214,10 @@ dialog .section-top { margin-bottom: .5rem; }
   .admin-note { margin-top: -.65rem; }
   .admin-shell aside a { padding-inline: .48rem; font-size: .9rem; }
 }
+@media (max-width: 360px) {
+  .bar .button { padding-inline: .55rem; }
+  .bar nav { flex-wrap: wrap; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

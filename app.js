@@ -14,18 +14,73 @@ const services = [
   { id: 'care', name: 'Уход за волосами', price: 3200, detail: 'Подбор ухода по состоянию и типу волос', time: 'от 45 мин' }
 ];
 
+const heroPhoto = {
+  file: 'studio-hero.webp',
+  grade: 'warm',
+  alt: 'Длинные светло-русые волосы с мягкими волнами, вид со спины'
+};
+
+const visitPhoto = {
+  file: 'studio-visit.webp',
+  grade: 'neutral',
+  alt: 'Волнистая укладка на волосах до плеч в кресле студии'
+};
+
 const works = [
-  { image: 'layers', title: 'Стрижка слоями', category: 'Стрижка', detail: 'Длинные слои вокруг лица и подвижные концы.' },
-  { image: 'waves', title: 'Тёплый балаяж', category: 'Окрашивание', detail: 'Мягкий переход от тёмных корней к тёплым бликам.' },
-  { image: 'curls', title: 'Живые локоны', category: 'Укладка', detail: 'Выраженная текстура и объём с сохранением формы завитка.' },
-  { image: 'hero', title: 'Свободные волны', category: 'Укладка', detail: 'Мягкие волны по длине и лёгкий объём у корней.' },
-  { image: 'texture', title: 'Объёмная текстура', category: 'Укладка', detail: 'Естественные локоны с акцентом на объём у лица.' }
+  {
+    file: 'journal-layered-waves.webp', grade: 'cool',
+    title: 'Мягкие слои', category: 'Стрижка',
+    alt: 'Стрижка слоями на тёмных волосах со светлыми прядями',
+    detail: 'Слои подчёркивают объём по длине. Светлые пряди выделяют изгибы укладки.'
+  },
+  {
+    file: 'journal-short-volume.webp', grade: 'neutral',
+    title: 'Короткая стрижка с объёмом', category: 'Стрижка',
+    alt: 'Короткая светлая стрижка с приподнятыми прядями на макушке',
+    detail: 'Приподнятые пряди на макушке и открытая линия шеи.'
+  },
+  {
+    file: 'journal-berry-waves.webp', grade: 'berry',
+    title: 'Ягодные акценты', category: 'Окрашивание',
+    alt: 'Малиновые пряди в волнистой укладке на тёмной базе',
+    detail: 'Малиновые пряди заметнее на изгибах волны и ближе к концам.'
+  },
+  {
+    file: 'studio-copper-waves.webp', grade: 'copper',
+    title: 'Медные волны', category: 'Укладка',
+    alt: 'Длинные медные волосы в волнистой укладке со спины',
+    detail: 'Длинные волны подчёркивают медный оттенок и фактуру прядей.'
+  },
+  {
+    file: 'journal-ash-blend.webp', grade: 'cool',
+    title: 'Холодные светлые пряди', category: 'Окрашивание',
+    alt: 'Гладкие волосы со светлыми прядями на более тёмной базе',
+    detail: 'Тонкие светлые пряди на более тёмной базе хорошо видны на гладкой длине.'
+  },
+  {
+    file: 'journal-golden-waves.webp', grade: 'warm',
+    title: 'Золотистые локоны', category: 'Укладка',
+    alt: 'Золотистые светлые волосы с объёмными локонами на концах',
+    detail: 'Мягкий объём на концах подчёркивает золотистый оттенок.'
+  },
+  {
+    file: 'journal-blonde-cut.webp', grade: 'warm',
+    title: 'Ровная линия до плеч', category: 'Стрижка',
+    alt: 'Гладкие светлые волосы с ровным срезом до плеч',
+    detail: 'Гладкая укладка показывает ровный срез и светлый тон по всей длине.'
+  },
+  {
+    file: 'journal-rounded-bob.webp', grade: 'warm',
+    title: 'Округлый боб', category: 'Стрижка',
+    alt: 'Короткий светлый боб с округлым силуэтом со спины',
+    detail: 'Округлая линия и объём на затылке задают силуэт стрижки.'
+  }
 ];
 
 const posts = [
-  { id: 'consultation', image: 'salon', category: 'О студии', title: 'Что происходит на первой консультации', summary: 'Обсуждаем ваш привычный уход, время на укладку и то, как будет отрастать стрижка.', body: ['Можно прийти с фотографиями или просто рассказать, что хочется изменить. Нам важно узнать, как вы обычно носите волосы и сколько времени тратите на укладку.', 'На консультации обсуждаем длину, форму и уход. Перед окрашиванием уточняем историю цвета и оцениваем, получится ли достичь нужного оттенка за один визит.'] },
-  { id: 'color-care', image: 'color', category: 'Уход', title: 'Как сохранить оттенок после окрашивания', summary: 'Что делать дома, чтобы цвет дольше оставался таким, как вы задумали.', body: ['Дайте волосам остыть после укладки и снижайте температуру фена, когда это возможно. При использовании горячих инструментов наносите термозащиту.', 'Уточните у мастера, как часто стоит обновлять оттенок. График зависит от техники, исходного цвета и того, насколько заметны отрастающие корни.'] },
-  { id: 'layers', image: 'layers', category: 'Стрижки', title: 'Кому подойдёт стрижка слоями', summary: 'Как длина слоёв меняет силуэт и влияет на повседневную укладку.', body: ['Длинные слои помогают сохранить длину и сделать движение волос заметнее. Более короткие пряди у лица могут подчеркнуть скулы и добавить объёма.', 'Расскажите мастеру, как вы сушите волосы и часто ли собираете их. Эти привычки помогают выбрать длину передних прядей и форму среза.'] }
+  { id: 'consultation', photo: visitPhoto, category: 'О студии', title: 'Что происходит на первой консультации', summary: 'Обсуждаем ваш привычный уход, время на укладку и то, как будет отрастать стрижка.', body: ['Можно прийти с фотографиями или просто рассказать, что хочется изменить. Нам важно узнать, как вы обычно носите волосы и сколько времени тратите на укладку.', 'На консультации обсуждаем длину, форму и уход. Перед окрашиванием уточняем историю цвета и оцениваем, получится ли достичь нужного оттенка за один визит.'] },
+  { id: 'color-care', photo: works[4], category: 'Уход', title: 'Как сохранить оттенок после окрашивания', summary: 'Что делать дома, чтобы цвет дольше оставался таким, как вы задумали.', body: ['Дайте волосам остыть после укладки и снижайте температуру фена, когда это возможно. При использовании горячих инструментов наносите термозащиту.', 'Уточните у мастера, как часто стоит обновлять оттенок. График зависит от техники, исходного цвета и того, насколько заметны отрастающие корни.'] },
+  { id: 'layers', photo: works[0], category: 'Стрижки', title: 'Кому подойдёт стрижка слоями', summary: 'Как длина слоёв меняет силуэт и влияет на повседневную укладку.', body: ['Длинные слои помогают сохранить длину и сделать движение волос заметнее. Более короткие пряди у лица могут подчеркнуть скулы и добавить объёма.', 'Расскажите мастеру, как вы сушите волосы и часто ли собираете их. Эти привычки помогают выбрать длину передних прядей и форму среза.'] }
 ];
 
 const studioPosts = [
@@ -40,10 +95,10 @@ const studioPosts = [
     ],
     video: true,
     photos: [
-      { name: 'soft-wave', alt: 'Мягкие волны на тёмных волосах средней длины со спины', caption: 'Мягкая волна на средней длине', grade: 'neutral' },
-      { name: 'layered-waves', alt: 'Слои и светлые пряди в волнистой укладке крупным планом', caption: 'Светлые пряди подчёркивают слои', grade: 'cool' },
-      { name: 'long-waves', alt: 'Длинные русые волосы с мягкими локонами со спины', caption: 'Свободные волны на длинных волосах', grade: 'warm' },
-      { name: 'golden-waves', alt: 'Золотистый блонд с объёмной укладкой на концах', caption: 'Объём и золотистый оттенок на концах', grade: 'warm' }
+      { file: 'journal-soft-wave.webp', alt: 'Мягкие волны на тёмных волосах средней длины со спины', caption: 'Мягкая волна на средней длине', grade: 'neutral' },
+      { file: 'journal-layered-waves.webp', alt: 'Слои и светлые пряди в волнистой укладке крупным планом', caption: 'Светлые пряди подчёркивают слои', grade: 'cool' },
+      { file: 'journal-long-waves.webp', alt: 'Длинные русые волосы с мягкими локонами со спины', caption: 'Свободные волны на длинных волосах', grade: 'warm' },
+      { file: 'journal-golden-waves.webp', alt: 'Золотистый блонд с объёмной укладкой на концах', caption: 'Объём и золотистый оттенок на концах', grade: 'warm' }
     ]
   },
   {
@@ -56,9 +111,9 @@ const studioPosts = [
       'На длинных волосах с жемчужным оттенком особенно заметно, как свет ложится ближе к концам. Эти ракурсы удобно сравнить перед визитом, если вы выбираете, насколько выраженным сделать переход цвета.'
     ],
     photos: [
-      { name: 'ash-blend', alt: 'Гладкие волосы со светлыми холодными прядями и тёмной глубиной', caption: 'Тонкие светлые пряди на более тёмной базе', grade: 'cool' },
-      { name: 'blonde-cut', alt: 'Прямые светлые волосы с ровной линией до плеч', caption: 'Светлый тон и ровная линия до плеч', grade: 'warm' },
-      { name: 'pearl-length', alt: 'Длинные прямые волосы жемчужного оттенка со спины', caption: 'Жемчужный оттенок на длинных волосах', grade: 'warm' }
+      { file: 'journal-ash-blend.webp', alt: 'Гладкие волосы со светлыми холодными прядями и тёмной глубиной', caption: 'Тонкие светлые пряди на более тёмной базе', grade: 'cool' },
+      { file: 'journal-blonde-cut.webp', alt: 'Прямые светлые волосы с ровной линией до плеч', caption: 'Светлый тон и ровная линия до плеч', grade: 'warm' },
+      { file: 'journal-pearl-length.webp', alt: 'Длинные прямые волосы жемчужного оттенка со спины', caption: 'Жемчужный оттенок на длинных волосах', grade: 'warm' }
     ]
   },
   {
@@ -71,9 +126,9 @@ const studioPosts = [
       'У короткого боба на третьем фото объём распределён по более округлой линии. Такие снимки хорошо дополняют снимок анфас, если важно показать мастеру желаемую форму со всех сторон.'
     ],
     photos: [
-      { name: 'short-volume', alt: 'Короткая светлая стрижка с объёмной макушкой со спины', caption: 'Объём на макушке', grade: 'neutral' },
-      { name: 'pixie-nape', alt: 'Короткая светлая стрижка с открытым затылком', caption: 'Короткий затылок и открытая шея', grade: 'cool' },
-      { name: 'rounded-bob', alt: 'Короткий светлый боб с округлой линией со спины', caption: 'Округлый силуэт короткого боба', grade: 'warm' }
+      { file: 'journal-short-volume.webp', alt: 'Короткая светлая стрижка с объёмной макушкой со спины', caption: 'Объём на макушке', grade: 'neutral' },
+      { file: 'journal-pixie-nape.webp', alt: 'Короткая светлая стрижка с открытым затылком', caption: 'Короткий затылок и открытая шея', grade: 'cool' },
+      { file: 'journal-rounded-bob.webp', alt: 'Короткий светлый боб с округлой линией со спины', caption: 'Округлый силуэт короткого боба', grade: 'warm' }
     ]
   },
   {
@@ -86,8 +141,8 @@ const studioPosts = [
       'На снимке сбоку заметно, где начинаются яркие пряди. Со спины лучше видно, как цвет распределён по всей укладке.'
     ],
     photos: [
-      { name: 'berry-waves', alt: 'Тёмные волнистые волосы с малиновыми прядями на концах', caption: 'Ягодный цвет по длине и на концах', grade: 'berry' },
-      { name: 'berry-contrast', alt: 'Волнистая укладка с малиновыми прядями в ракурсе сбоку', caption: 'Граница тёмной и яркой частей сбоку', grade: 'berry' }
+      { file: 'journal-berry-waves.webp', alt: 'Тёмные волнистые волосы с малиновыми прядями на концах', caption: 'Ягодный цвет по длине и на концах', grade: 'berry' },
+      { file: 'journal-berry-contrast.webp', alt: 'Волнистая укладка с малиновыми прядями в ракурсе сбоку', caption: 'Граница тёмной и яркой частей сбоку', grade: 'berry' }
     ]
   }
 ];
@@ -107,8 +162,15 @@ function safe(value) {
   })[character]);
 }
 
-function image(name, alt, priority = false) {
-  return `<img src="assets/${name}.jpg" alt="${alt}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+function studioImage(photo, { priority = false, alt = photo.alt } = {}) {
+  return `<img class="studio-grade-${photo.grade}" src="assets/${photo.file}" alt="${safe(alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+
+function studioFrame(photo, options) {
+  return `<div class="studio-photo-frame">
+    ${studioImage(photo, options)}
+    <span class="studio-watermark" aria-hidden="true">HAIR FORMA</span>
+  </div>`;
 }
 
 function servicePrice(service) {
@@ -171,19 +233,19 @@ function renderHome() {
   main.innerHTML = `<section class="hero wrap">
     <div class="hero-copy">
       <p class="eyebrow"><span></span> Студия волос</p>
-      <h1>Волосы.<br>В вашей<br><em>форме.</em></h1>
+      <h1>Ваши<br>волосы<br>в&nbsp;<em>форме</em></h1>
       <p class="intro">Женские стрижки, окрашивание и укладки, которые легко носить каждый день.</p>
       <div class="actions">${button('Записаться', 'visit.html#booking')}${button('Наши работы', 'works.html', 'outline')}</div>
     </div>
-    <figure class="hero-picture">${image('hero', 'Женщина с длинными волнистыми волосами', true)}</figure>
+    <figure class="hero-picture">${studioFrame(heroPhoto, { priority: true })}</figure>
   </section>
   <section class="service-band">
     <div class="wrap section service-grid"><div><p class="eyebrow">Услуги и цены</p><h2>Стрижка,<br>цвет и уход</h2><p class="intro">Точную стоимость мастер уточнит на консультации с учётом длины и выбранной техники.</p></div>
     <div class="price-list">${services.map(service => `<a href="visit.html?service=${service.id}#booking"><span><strong>${service.name}</strong><small>${service.detail}</small></span><span class="price">от ${currency.format(servicePrice(service))}</span></a>`).join('')}</div></div>
   </section>
   <section class="section wrap"><div class="section-top"><h2>Из портфолио</h2>${button('Все работы', 'works.html', 'outline')}</div><div class="portfolio-preview">
-    ${works.slice(0, 3).map((work, index) => `<a href="works.html?slide=${index}"><figure>${image(work.image, work.title)}<figcaption><strong>${work.title}</strong><span>${work.category}</span></figcaption></figure></a>`).join('')}
-  </div><p class="photo-note">Для макета использованы стоковые фотографии.</p></section>`;
+    ${works.slice(0, 3).map((work, index) => `<a href="works.html?slide=${index}"><figure>${studioFrame(work)}<figcaption><strong>${work.title}</strong><span>${work.category}</span></figcaption></figure></a>`).join('')}
+  </div></section>`;
 }
 
 function renderWorks() {
@@ -195,14 +257,13 @@ function renderWorks() {
       <div class="slide-image" id="slide-image"></div>
       <div class="slide-panel"><div id="slide-text" aria-live="polite"></div>
       <div class="gallery-controls"><button class="round" type="button" id="previous" aria-label="Предыдущее фото">‹</button><span id="counter"></span><button class="round" type="button" id="next" aria-label="Следующее фото">›</button></div></div>
-    </div><div class="thumbnails">${works.map((work, index) => `<button type="button" data-slide="${index}" aria-label="${work.title}">${image(work.image, '')}</button>`).join('')}</div>
-    <p class="photo-note">Иллюстрации для демонстрационного портфолио.</p>
+    </div><div class="thumbnails">${works.map((work, index) => `<button type="button" data-slide="${index}" aria-label="${work.title}">${studioImage(work, { alt: '' })}</button>`).join('')}</div>
   </section>`;
   const thumbnails = [...main.querySelectorAll('[data-slide]')];
   function show(index) {
     current = (index + works.length) % works.length;
     const work = works[current];
-    document.querySelector('#slide-image').innerHTML = image(work.image, work.title, true);
+    document.querySelector('#slide-image').innerHTML = studioFrame(work, { priority: true });
     document.querySelector('#slide-text').innerHTML = `<p class="eyebrow">${work.category}</p><h2>${work.title}</h2><p>${work.detail}</p>`;
     document.querySelector('#counter').textContent = `${current + 1} / ${works.length}`;
     thumbnails.forEach((thumb, position) => thumb.setAttribute('aria-pressed', String(position === current)));
@@ -230,10 +291,7 @@ function renderWorks() {
 
 function journalPhoto(photo, { caption = false, priority = false } = {}) {
   return `<figure class="journal-photo">
-    <div class="journal-photo-frame">
-      <img class="journal-grade-${photo.grade}" src="assets/journal-${photo.name}.webp" alt="${safe(photo.alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-      <span class="journal-watermark" aria-hidden="true">HAIR FORMA</span>
-    </div>
+    ${studioFrame(photo, { priority })}
     ${caption ? `<figcaption>${safe(photo.caption)}</figcaption>` : ''}
   </figure>`;
 }
@@ -272,7 +330,7 @@ function renderJournal() {
     document.title = `${post.title} — HAIR FORMA`;
     main.innerHTML = `<article class="wrap page-section article">
       <a class="text-link" href="journal.html">К журналу</a><header class="page-heading"><p class="eyebrow">${post.category}</p><h1>${post.title}</h1><p class="intro">${post.summary}</p></header>
-      <figure>${image(post.image, post.title, true)}</figure><div class="article-copy">${post.body.map(text => `<p>${text}</p>`).join('')}</div>
+      <figure>${studioFrame(post.photo, { priority: true })}</figure><div class="article-copy">${post.body.map(text => `<p>${text}</p>`).join('')}</div>
     </article>`;
     return;
   }
@@ -341,7 +399,7 @@ function renderVisit() {
   const service = new URLSearchParams(location.search).get('service');
   main.innerHTML = `<section class="wrap page-section">
     <div class="page-heading"><p class="eyebrow">Визит в студию</p><h1>Адрес <em>и запись.</em></h1></div>
-    <div class="visit-grid"><div class="visit-location">${image('salon', 'Кресло и зеркало в парикмахерской', true)}<div class="visit-info"><p class="eyebrow">Адрес для макета</p><h2>18 Willow Lane</h2><p>Лондон, Великобритания</p><p>Вт–Вс, 10:00–20:00</p></div></div>
+    <div class="visit-grid"><div class="visit-location">${studioFrame(visitPhoto, { priority: true })}<div class="visit-info"><p class="eyebrow">Адрес для макета</p><h2>18 Willow Lane</h2><p>Лондон, Великобритания</p><p>Вт–Вс, 10:00–20:00</p></div></div>
     <div class="form-panel" id="booking"><h2>Записаться</h2>
       ${bookingUrl ? `<p>Выберите услугу, мастера и время в виджете YCLIENTS.</p>${button('Открыть YCLIENTS', safe(bookingUrl))}` : `
       <p>Тестовая запись попадёт в демо-админку в этом браузере. Используйте вымышленные имя и телефон.</p>

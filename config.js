@@ -1,2 +1,11 @@
-// Добавьте ссылку на виджет своего филиала, чтобы включить реальную онлайн-запись.
-window.SALON_CONFIG = { bookingUrl: '' };
+window.SALON_CONFIG = {
+  bookingApi: '',
+  bookingUrl: '',
+  contacts: {
+    address: '',
+    hours: '',
+    phone: '',
+    email: '',
+    telegram: ''
+  }
+};

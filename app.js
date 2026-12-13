@@ -196,7 +196,7 @@ function renderLayout() {
   if (page !== 'admin') {
     document.querySelector('#footer').innerHTML = `<footer class="footer"><div class="wrap footer-inner">
       <div><a class="brand" href="index.html">HAIR FORMA<span aria-hidden="true">.</span></a><p>Студия волос · демонстрационный сайт</p></div>
-      <div class="footer-links"><a href="visit.html">Адрес и запись</a><a href="admin.html">Демо-админка</a></div>
+      <div class="footer-links"><a href="visit.html">Адрес и запись</a><a href="${safe(SalonBooking.staffUrl())}">${SalonBooking.endpoint() ? 'Кабинет мастера' : 'Демо-админка'}</a></div>
     </div></footer>`;
   }
 
@@ -241,7 +241,7 @@ function renderHome() {
   </section>
   <section class="service-band">
     <div class="wrap section service-grid"><div><p class="eyebrow">Услуги и цены</p><h2>Стрижка,<br>цвет и уход</h2><p class="intro">Точную стоимость мастер уточнит на консультации с учётом длины и выбранной техники.</p></div>
-    <div class="price-list">${services.map(service => `<a href="visit.html?service=${service.id}#booking"><span><strong>${service.name}</strong><small>${service.detail}</small></span><span class="price">от ${currency.format(servicePrice(service))}</span></a>`).join('')}</div></div>
+    <div class="price-list">${services.map(service => `<a href="visit.html?service=${service.id}#booking"><span><strong>${service.name}</strong><small>${service.detail}</small></span><span class="price" data-service="${service.id}">${SalonBooking.endpoint() ? 'Загружаем…' : 'от ' + currency.format(servicePrice(service))}</span></a>`).join('')}</div></div>
   </section>
   <section class="section wrap"><div class="section-top"><h2>Из портфолио</h2>${button('Все работы', 'works.html', 'outline')}</div><div class="portfolio-preview">
     ${works.slice(0, 3).map((work, index) => `<a href="works.html?slide=${index}"><figure>${studioFrame(work)}<figcaption><strong>${work.title}</strong><span>${work.category}</span></figcaption></figure></a>`).join('')}
@@ -400,15 +400,30 @@ function serviceOptions(selected) {
   return services.map(service => `<option value="${service.id}" ${service.id === selected ? 'selected' : ''}>${service.name} · ${currency.format(servicePrice(service))}</option>`).join('');
 }
 
+function contactDetails() {
+  const { address, hours, phone, email, telegram } = window.SALON_CONFIG?.contacts ?? {};
+  const phoneNumber = phone?.replace(/[^+\d]/g, '');
+  const telegramHandle = telegram?.replace(/^@/, '');
+  return `<div class="visit-info" id="contacts"><h2>Контакты</h2>
+    ${address ? `<p>${safe(address)}</p>` : ''}
+    ${hours ? `<p>${safe(hours)}</p>` : ''}
+    ${phoneNumber ? `<p><a class="text-link" href="tel:${safe(phoneNumber)}">${safe(phone)}</a></p>` : ''}
+    ${email ? `<p><a class="text-link" href="mailto:${safe(email)}">${safe(email)}</a></p>` : ''}
+    ${telegramHandle && /^[a-zA-Z0-9_]+$/.test(telegramHandle) ? `<p><a class="text-link" href="https://t.me/${telegramHandle}">Telegram</a></p>` : ''}
+    ${!address && !hours && !phone && !email && !telegram ? '<p>Адрес и контакты студии появятся здесь.</p>' : ''}
+  </div>`;
+}
+
 function renderVisit() {
+  const connected = SalonBooking.endpoint();
   const configuredUrl = window.SALON_CONFIG?.bookingUrl;
   const bookingUrl = URL.canParse(configuredUrl) && new URL(configuredUrl).protocol === 'https:' ? configuredUrl : '';
   const service = new URLSearchParams(location.search).get('service');
   main.innerHTML = `<section class="wrap page-section">
     <div class="page-heading"><p class="eyebrow">Визит в студию</p><h1>Адрес <em>и запись.</em></h1></div>
-    <div class="visit-grid"><div class="visit-location">${studioFrame(visitPhoto, { priority: true })}<div class="visit-info"><p class="eyebrow">Адрес для макета</p><h2>18 Willow Lane</h2><p>Лондон, Великобритания</p><p>Вт–Вс, 10:00–20:00</p></div></div>
+    <div class="visit-grid"><div class="visit-location">${studioFrame(visitPhoto, { priority: true })}${contactDetails()}</div>
     <div class="form-panel" id="booking"><h2>Записаться</h2>
-      ${bookingUrl ? `<p>Выберите услугу, мастера и время в виджете YCLIENTS.</p>${button('Открыть YCLIENTS', safe(bookingUrl))}` : `
+      ${connected ? '<div id="calendar-booking"></div>' : bookingUrl ? `<p>Выберите услугу, мастера и время в виджете YCLIENTS.</p>${button('Открыть YCLIENTS', safe(bookingUrl))}` : `
       <p>Тестовая запись попадёт в демо-админку в этом браузере. Используйте вымышленные имя и телефон.</p>
       <form id="booking-form"><label>Услуга<select name="service">${serviceOptions(service)}</select></label>
       <label>Дата визита<input type="date" name="date" value="${today()}" min="${today()}" required></label>
@@ -417,6 +432,7 @@ function renderVisit() {
       <button class="button" type="submit">Создать тестовую запись</button><p class="notice" role="status" id="booking-status"></p></form>`}
     </div></div>
   </section>`;
+  if (connected) SalonBooking.renderPublic(main.querySelector('#calendar-booking'), service);
   document.querySelector('#booking-form')?.addEventListener('submit', event => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -443,6 +459,16 @@ function renderVisit() {
 }
 
 function renderAdmin() {
+  const connected = SalonBooking.endpoint();
+  if (connected) {
+    if (connected.origin === location.origin) SalonBooking.renderStaff(main);
+    else {
+      const target = new URL(SalonBooking.staffUrl());
+      target.search = location.search;
+      location.replace(target.href);
+    }
+    return;
+  }
   const sections = { overview: 'Статистика', visits: 'Журнал визитов', prices: 'Прайс' };
   const requested = new URLSearchParams(location.search).get('section');
   const section = Object.hasOwn(sections, requested) ? requested : 'overview';
@@ -563,3 +589,4 @@ function renderAdmin() {
 
 renderLayout();
 ({ home: renderHome, works: renderWorks, journal: renderJournal, visit: renderVisit, admin: renderAdmin })[page]();
+if (page === 'home' && SalonBooking.endpoint()) SalonBooking.updatePublicPrices();
